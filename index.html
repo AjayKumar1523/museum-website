@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Museo Sans — Museum</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #1c1a14;
+      --card-tan:  #e8e0cc;
+      --card-sage: #8e9468;
+      --card-rust: #b07060;
+      --card-sand: #c8b89a;
+      --text-dark: #1c1a14;
+      --text-mid:  #3a3528;
+      --text-muted:#5a5448;
+      --accent:    #c8a050;
+      --ff:        'Inter', sans-serif;
+      --tr:        0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+      --radius:    16px;
+    }
+
+    html, body {
+      font-family: var(--ff);
+      background: var(--bg);
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      background: var(--bg);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-brand {
+      background: #3a3528;
+      color: #e8e0cc;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 0.6rem 1.4rem;
+      border-radius: 50px;
+      border: 1px solid #4a4538;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #c8c0a8;
+      padding: 0.55rem 1.25rem;
+      border-radius: 50px;
+      border: 1px solid #3a3528;
+      text-decoration: none;
+      transition: background var(--tr), color var(--tr), border-color var(--tr);
+    }
+    .nav-links a:hover {
+      background: #3a3528;
+      color: #e8e0cc;
+      border-color: #5a5448;
+    }
+
+    .nav-spacer { flex: 1; }
+
+    .nav-contact {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #e8e0cc;
+      padding: 0.55rem 1.5rem;
+      border-radius: 50px;
+      border: 1.5px solid #c8c0a8;
+      text-decoration: none;
+      transition: background var(--tr), color var(--tr), transform var(--tr), box-shadow var(--tr);
+      white-space: nowrap;
+    }
+    .nav-contact:hover {
+      background: #e8e0cc;
+      color: var(--bg);
+      transform: scale(1.04);
+      box-shadow: 0 4px 16px rgba(200,192,168,0.25);
+    }
+
+    /* ===== GRID LAYOUT ===== */
+    .grid-wrapper {
+      padding: 0.75rem;
+      display: grid;
+      grid-template-columns: 1fr 1.9fr 1.4fr;
+      grid-template-rows: auto auto;
+      gap: 0.75rem;
+    }
+
+    /* ===== BASE CARD ===== */
+    .card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform var(--tr), box-shadow var(--tr);
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.35);
+    }
+
+    /* ===== CARD 1 — Birmingham Museums (tall left) ===== */
+    .card-1 {
+      background: var(--card-tan);
+      grid-row: span 2;
+      min-height: 860px;
+    }
+    .card-1-top {
+      padding: 1.5rem 1.5rem 1rem;
+    }
+    .tag-pill {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      border: 1.5px solid var(--text-dark);
+      border-radius: 50px;
+      padding: 0.3rem 0.8rem;
+      margin-bottom: 1rem;
+    }
+    .card-1-title {
+      font-size: 2.1rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text-dark);
+      margin-bottom: 1.25rem;
+    }
+    .card-1-title u { text-decoration: underline; text-decoration-thickness: 2px; }
+
+    .card-1-img {
+      width: calc(100% - 2rem);
+      margin: 0 1rem;
+      height: 480px;
+      object-fit: cover;
+      border-radius: 12px;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1.5rem;
+      margin-top: auto;
+    }
+    .card-footer-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+    }
+    .arrow-btn {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid var(--text-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-mid);
+      font-size: 1rem;
+      transition: background var(--tr), color var(--tr), transform var(--tr);
+    }
+    .card:hover .arrow-btn {
+      background: var(--text-dark);
+      color: #e8e0cc;
+      transform: translateX(3px);
+    }
+
+    /* ===== CARD 2 — A Woman Slicing Bread (top center+right) ===== */
+    .card-2 {
+      background: var(--card-sage);
+      grid-column: 2 / 4;
+    }
+    .card-2-inner {
+      display: flex;
+      height: 100%;
+      min-height: 380px;
+    }
+    .card-2-left {
+      flex: 1;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-2-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #1c1a14;
+      margin: 0.75rem 0 1rem;
+      line-height: 1.15;
+    }
+    .card-2-title u { text-decoration-thickness: 2px; }
+    .card-2-meta {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #2a2818;
+      line-height: 1.8;
+      max-width: 360px;
+    }
+    .card-2-img {
+      width: 340px;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      margin: 1rem 1rem 1rem 0;
+      flex-shrink: 0;
+    }
+
+    /* ===== CARD 3 — Portrait (bottom center) ===== */
+    .card-3 {
+      background: var(--card-rust);
+    }
+    .card-3-img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 12px;
+      margin-bottom: 0;
+    }
+    .card-3-body {
+      padding: 1.25rem 1.5rem;
+    }
+    .card-3-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+    .card-3-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #1c1a14;
+    }
+    .dots {
+      display: flex;
+      gap: 0.4rem;
+    }
+    .dot {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: #8a4830;
+    }
+    .card-3-meta {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #2a1810;
+      line-height: 1.8;
+    }
+
+    /* ===== CARD 4 — Vintage Painting (bottom right) ===== */
+    .card-4 {
+      background: var(--card-sand);
+    }
+    .card-4-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 1.5rem 1.5rem 0;
+    }
+    .card-4-avatar {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #1c1a14;
+    }
+    .card-4-body {
+      padding: 1rem 1.5rem;
+      flex: 1;
+    }
+    .card-4-title {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #1c1a14;
+      margin-bottom: 1rem;
+      line-height: 1.1;
+    }
+    .card-4-title u { text-decoration-thickness: 2px; }
+    .card-4-meta {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #3a2c18;
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+    }
+    .card-4-divider {
+      border: none;
+      border-top: 1.5px solid #8a7860;
+      margin: 0.75rem 0;
+    }
+    .card-4-tags {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card-4-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #3a2c18;
+    }
+
+    /* ===== HOVER BUTTON ANIMATION ===== */
+    .btn-get-started {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--ff);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: color var(--tr), gap var(--tr), transform var(--tr);
+    }
+    .btn-get-started:hover {
+      color: var(--text-dark);
+      gap: 1rem;
+      transform: scale(1.04);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .grid-wrapper {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .card-1 { grid-row: span 1; min-height: auto; }
+      .card-2 { grid-column: span 2; }
+      .card-2-img { width: 260px; }
+    }
+
+    @media (max-width: 768px) {
+      nav { flex-wrap: wrap; gap: 0.5rem; }
+      .nav-links { flex-wrap: wrap; }
+      .nav-spacer { display: none; }
+
+      .grid-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .card-2 { grid-column: span 1; }
+      .card-2-inner { flex-direction: column; }
+      .card-2-img { width: 100%; height: 240px; margin: 0 0 0.5rem 0; }
+      .card-1-img { height: 300px; }
+      .card-1 { min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <span class="nav-brand">Museo Sans</span>
+    <ul class="nav-links">
+      <li><a href="#">Collections</a></li>
+      <li><a href="#">Our mission</a></li>
+      <li><a href="#">Events</a></li>
+    </ul>
+    <div class="nav-spacer"></div>
+    <a href="#" class="nav-contact">Contact now</a>
+  </nav>
+
+  <!-- MAIN GRID -->
+  <main class="grid-wrapper">
+
+    <!-- CARD 1: Birmingham Museums -->
+    <div class="card card-1">
+      <div class="card-1-top">
+        <span class="tag-pill">Congreve Street</span>
+        <h2 class="card-1-title">Birmingham <u>Museums.</u></h2>
+      </div>
+      <img class="card-1-img"
+        src="birmingham.png"
+        alt="Congreve Street Birmingham"/>
+      <div class="card-footer">
+        <button class="btn-get-started card-footer-label">Get started →</button>
+      </div>
+    </div>
+
+    <!-- CARD 2: A Woman Slicing Bread -->
+    <div class="card card-2">
+      <div class="card-2-inner">
+        <div class="card-2-left">
+          <span class="tag-pill">Europeana</span>
+          <h2 class="card-2-title">A Woman Slicing <u>Bread.</u></h2>
+          <p class="card-2-meta">
+            Date: 1800. Institution: Rijksmuseum. Provider:<br/>
+            Rijksmuseum. Providing Country: Netherlands. Public<br/>
+            Domain. Photo by Europeana.
+          </p>
+          <div class="card-footer" style="padding:1.25rem 0 0; margin-top:auto;">
+            <button class="btn-get-started card-footer-label">Get started →</button>
+          </div>
+        </div>
+        <img class="card-2-img"
+          src="woman-bread.png"
+          alt="A Woman Slicing Bread"/>
+      </div>
+    </div>
+
+    <!-- CARD 3: Portrait -->
+    <div class="card card-3">
+      <img class="card-3-img"
+        src="portrait.png"
+        alt="Portrait of Maritge Claesdr Vooght"/>
+      <div class="card-3-body">
+        <div class="card-3-header">
+          <span class="card-3-title">Portrait</span>
+          <div class="dots">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+        </div>
+        <p class="card-3-meta">
+          Portrait of Maritge Claesdr Vooght. Date: 1639.<br/>
+          Institution: Rijksmuseum. Provider: Rijksmuseum.<br/>
+          Providing Country: Netherlands. Public Domain
+        </p>
+      </div>
+      <div class="card-footer">
+        <button class="btn-get-started card-footer-label">Get started →</button>
+      </div>
+    </div>
+
+    <!-- CARD 4: Vintage Painting -->
+    <div class="card card-4">
+      <div class="card-4-top">
+        <span class="tag-pill">Europeana</span>
+        <img class="card-4-avatar"
+          src="vintage-avatar.png"
+          alt="Portrait thumbnail"/>
+      </div>
+      <div class="card-4-body">
+        <h2 class="card-4-title">Vintage <u>Painting.</u></h2>
+        <p class="card-4-meta">
+          Portrait of a Man. Date: 1648. Institution:<br/>
+          Rijksmuseum. Provider: Rijksmuseum. Providing<br/>
+          Country: Netherlands. Public Domain
+        </p>
+        <hr class="card-4-divider"/>
+        <div class="card-4-tags">
+          <span class="card-4-tag">Public Domain</span>
+          <span class="card-4-tag">Netherlands</span>
+        </div>
+        <hr class="card-4-divider"/>
+      </div>
+      <div class="card-footer">
+        <button class="btn-get-started card-footer-label">Get started →</button>
+      </div>
+    </div>
+
+  </main>
+
+</body>
+</html>
